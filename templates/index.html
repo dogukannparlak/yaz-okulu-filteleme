@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Üniversite Scraper</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 4px; }
+        th { background: #eee; }
+        form { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<h1>Üniversite Scraper</h1>
+<form method="get">
+    Şehir:
+    <select name="sehir">
+        <option value="">Tümü</option>
+        {% for s in sehirler %}
+            <option value="{{ s }}" {% if sehir == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filtrele</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>Üniversite</th>
+        <th>Şehir</th>
+        <th>Fakülte</th>
+        <th>Kurum Türü</th>
+        <th>Bölüm</th>
+        <th>Dil</th>
+        <th>Puan Türü</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in data %}
+        <tr>
+            <td>{{ row.universite }}</td>
+            <td>{{ row.sehir }}</td>
+            <td>{{ row.fakulte }}</td>
+            <td>{{ row.kurum_turu }}</td>
+            <td>{{ row.bolum }}</td>
+            <td>{{ row.dil }}</td>
+            <td>{{ row.puan_turu }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
